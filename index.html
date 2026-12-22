@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Density Test</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:sans-serif;background:#eef2f6;color:#152433;padding-bottom:24px}
+header{background:linear-gradient(135deg,#0f3d5e,#1c6e8c);color:#fff;padding:20px 16px}header small{opacity:.8}
+.c{background:#fff;margin:12px;padding:14px;border-radius:14px;box-shadow:0 2px 8px #0001}h3{font-size:15px;margin-bottom:10px;color:#0f3d5e}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{border:1px solid #cbd5df;background:#fff;border-radius:10px;padding:12px;font-size:14px;color:#152433}
+button.on,.main{background:#0f3d5e;color:#fff}.main{width:100%;margin-top:8px}
+label{display:block;font-size:12px;color:#5b6b7b;margin:8px 0 3px}input{width:100%;padding:11px;font-size:16px;border:1px solid #cbd5df;border-radius:10px}input:focus{outline:2px solid #1c6e8c}
+.r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef2f6;font-size:14px}
+#big{text-align:center;padding:14px;border-radius:12px;background:#eef2f6;font-size:30px;font-weight:700}#big span{display:block;font-size:13px}
+.pass{background:#dcf5e3!important;color:#146c34}.fail{background:#fde3e1!important;color:#a3231b}
+.bar{height:14px;border-radius:7px;background:#c9a46a;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#5f6b75}
+.hide{display:none!important}
+@media print{body{background:#fff}button,.tabs,.no{display:none!important}.c{box-shadow:none;margin:4px;padding:8px}header{background:none;color:#000;padding:4px}input{border:0;padding:1px;font-size:13px}}
+#ln{display:none}.tabs{gap:10px;padding-bottom:2px}.tabs button{min-height:56px;font-weight:600;line-height:1.25}.tabs button.on{box-shadow:0 4px 10px #0f3d5e40}
+@media print{#ln{display:block}}
+#wel{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 32%,#1d6f8f,#0a2a45 55%,#040f1c);animation:out .7s 4.8s forwards}
+#wel svg{width:240px;height:240px}.ring{transform-origin:120px 120px;animation:spin 8s linear infinite}.ring2{transform-origin:120px 120px;animation:spin 5s linear infinite reverse}
+.sand{stroke-dasharray:4 5;animation:flow .35s linear infinite}.fill{transform-origin:120px 186px;animation:rise 3.6s .4s both}.road{stroke-dasharray:22 16;animation:flow2 .7s linear infinite}
+#wel small{letter-spacing:5px;font-size:12px;color:#9fd3e6;margin-top:14px}#nm{margin:12px 8px;font-size:25px;font-weight:800;color:#f2b84b;text-shadow:0 0 18px #f2b84b80}
+#nm i{font-style:normal;display:inline-block;white-space:pre;animation:pop .6s both}#wel p{font-size:13px;opacity:.85}
+.load{width:200px;height:4px;border-radius:4px;background:#fff2;margin-top:24px;overflow:hidden}.load b{display:block;height:100%;background:linear-gradient(90deg,#f2b84b,#ffe2a3);animation:load 4.6s ease-in-out both}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes flow{to{stroke-dashoffset:-18}}@keyframes flow2{to{stroke-dashoffset:-38}}@keyframes rise{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotateX(90deg) scale(1.6)}}@keyframes load{from{width:0}to{width:100%}}@keyframes out{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+@media print{#wel{display:none!important}}
+</style></head><body><div id="wel" onclick="this.remove()"><small id="greet"></small>
+<svg viewBox="0 0 240 240" fill="none">
+<circle class="ring" cx="120" cy="120" r="112" stroke="#f2b84b" stroke-width="2" stroke-dasharray="60 26 8 26"/>
+<circle class="ring2" cx="120" cy="120" r="102" stroke="#9fd3e6" stroke-opacity=".5" stroke-dasharray="3 9"/>
+<path d="M96 40h48q9 0 9 9v36q0 7-7 10l-16 8v8h-20v-8l-16-8q-7-3-7-10V49q0-9 9-9z" stroke="#fff" stroke-width="3"/>
+<path d="M94 68h52v17l-18 12h-16L94 85z" fill="#f2b84b"/>
+<path d="M108 111h24l28 39H80z" stroke="#fff" stroke-width="3" fill="#ffffff18"/>
+<path class="sand" d="M120 100V176" stroke="#f2b84b" stroke-width="5"/>
+<path d="M45 151h47q4 36 28 36t28-36h47" stroke="#c98b4a" stroke-width="6"/>
+<path class="fill" d="M97 164q6 22 23 22t23-22z" fill="#f2b84b"/>
+<path class="road" d="M45 200h150" stroke="#fff" stroke-width="4"/>
+</svg>
+<div id="nm"></div><p>Field Density Test · C&amp;W Department</p><div class="load"><b></b></div></div>
+<script>{const $w=id=>document.getElementById(id),h=new Date().getHours();$w('greet').textContent='WELCOME · '+(h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING');
+let n=0;$w('nm').innerHTML='SDO MUDASIR BASHIR'.split(' ').map(w=>'<span style="display:inline-block;margin:0 4px">'+[...w].map(c=>`<i style="animation-delay:${.5+n++*.09}s">${c}</i>`).join('')+'</span>').join('');
+setTimeout(()=>$w('wel')?.remove(),5500)}</script>
+<header><h2>Field Density Test</h2><small>Sand Replacement Method · C&amp;W Department</small></header>
+<div class="c"><h3>1. Test layer</h3><div class="tabs" id="tabs"></div><b id="ln"></b></div>
+<div class="c"><h3>2. Project details</h3><div id="info"></div></div>
+<div class="c"><h3>3. Test readings</h3><div id="inp"></div></div>
+<div class="c"><h3>Site photos (proof)</h3><button class="main" onclick="$('cam').click()">📷 Take live photo</button><button class="main" onclick="$('gal').click()">🖼️ Select from gallery</button><input type="file" id="gal" accept="image/*" hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden><div id="pics"></div></div>
+<div class="c"><h3>4. Results</h3><div id="big"></div><div id="res"></div><div id="mix"></div></div>
+<div class="c no"><button class="main" onclick="save()">Save test</button><button class="main" onclick="report()">Report / Save PDF</button><button class="main" onclick="reset()">New test</button></div>
+<div class="c no"><h3>Saved tests</h3><div id="hist"></div></div>
+<script>
+const $=id=>document.getElementById(id),L=['Subgrade','Subbase','Base Course','Water Bound Macadam'];
+const I={road:'Road / work name',rd:'RD / chainage',date:'Test date',by:'Tested by'};
+const F={a:'Calibration: sand before pouring (g)',b:'Calibration: sand after pouring (g)',c:'Field: sand before pouring (g)',d:'Field: sand after pouring (g)',w:'Total wet material from hole (g)',s:'Total crushed stone weight (g)',g:'Sand bulk density (g/cm³)',m:'Moisture content (%)',x:'MDD from lab (g/cm³)',q:'Required compaction (%)'};
+let layer='Subgrade',last=null;
+const make=(o,num)=>Object.entries(o).map(([k,t])=>`<div id="w_${k}"><label>${t}</label><input id="${k}" ${num?'type="number" step="any" inputmode="decimal"':k=='date'?'type="date"':''}></div>`).join('');
+$('info').innerHTML=make(I);$('inp').innerHTML=make(F,1);
+const defQ=l=>l=='Subgrade'?95:100;
+function setLayer(l,clear){layer=l;if(clear){['x','s'].forEach(k=>$(k).value='');$('q').value=defQ(l)}
+$('tabs').innerHTML=L.map(n=>`<button class="${n==l?'on':''}" onclick="setLayer('${n}',${n!=l})">${n}</button>`).join('');
+$('ln').className='';$('ln').textContent='Layer: '+l;$('w_s').classList.toggle('hide',l=='Subgrade');calc()}
+function calc(){last=null;const v={};for(const k in F)v[k]=$(k).value===''?NaN:+$(k).value;
+const sub=layer=='Subgrade',msg=t=>{$('big').className='';$('big').innerHTML=`<span>${t}</span>`;$('res').innerHTML=$('mix').innerHTML=''};
+const need=Object.keys(F).filter(k=>!(sub&&k=='s'));
+if(need.some(k=>isNaN(v[k])))return msg('Fill all readings to see results');
+if(need.some(k=>v[k]<0)||!(v.w>0&&v.g>0&&v.x>0&&v.q>0))return msg('⚠ Check entries: weights and densities must be positive');
+const cone=v.a-v.b,hole=v.c-v.d-cone;
+if(cone<=0||hole<=0)return msg('⚠ Check sand readings: sand in cone / hole is zero or negative');
+if(!sub&&v.s>v.w)return msg('⚠ Crushed stone cannot exceed total material');
+const vol=hole/v.g,wet=v.w/vol,dry=wet/(1+v.m/100),comp=dry/v.x*100,ok=comp>=v.q;
+last={comp:(Math.floor(comp*100+1e-7)/100).toFixed(2),status:ok?'PASS':'FAIL'};
+$('big').className=ok?'pass':'fail';$('big').innerHTML=`${last.comp}%<span>Compaction · ${last.status}</span>`;
+const row=(a,b)=>`<div class="r"><span>${a}</span><b>${b}</b></div>`;
+$('res').innerHTML=row('Sand in cone',cone.toFixed(0)+' g')+row('Sand in hole',hole.toFixed(0)+' g')+row('Volume of hole',vol.toFixed(1)+' cm³')+row('Wet density',wet.toFixed(3)+' g/cm³')+row('Dry density',dry.toFixed(3)+' g/cm³')+(comp>100?row('Note','Over 100%: verify MDD'):'');
+if(sub){$('mix').innerHTML='';return}
+const p=v.s/v.w*100;$('mix').innerHTML=row('Crushed stone',p.toFixed(2)+' %')+row('Fines (khaka)',(100-p).toFixed(2)+' %')+`<div class="bar"><i style="width:${p}%"></i></div>`}
+const load=()=>{try{const d=JSON.parse(localStorage.getItem('fdt')||'[]');return Array.isArray(d)?d.filter(t=>t&&t.v):[]}catch(e){return[]}};
+function hist(){const h=load();$('hist').innerHTML=h.length?h.map((t,i)=>`<div class="r" onclick="openT(${i})"><span id="h${i}"></span><b>${t.comp}% ${t.status}</b></div>`).join(''):'No saved tests yet';h.forEach((t,i)=>$('h'+i).textContent=`${t.v.date} · ${t.layer} · RD ${t.v.rd}`)}
+function save(){if(!last)return alert('Complete the readings first');const v={};for(const k in{...I,...F})v[k]=$(k).value;const h=load();h.unshift({layer,v,...last,p:photos});try{localStorage.setItem('fdt',JSON.stringify(h))}catch(e){return alert('Could not save on this device')}hist();alert('Test saved')}
+function openT(i){const t=load()[i];for(const k in t.v)$(k).value=t.v[k];setLayer(t.layer);photos=[...(t.p||[])];pics();scrollTo(0,0)}
+function report(){if(!last)return alert('Complete the readings first');window.Android?Android.print():print()}
+function reset(){photos=[];pics();for(const k in F)if(k!='g')$(k).value='';$('rd').value='';$('q').value=defQ(layer);calc()}
+document.addEventListener('input',calc);
+let photos=[];
+function pics(){$('pics').innerHTML=photos.map((u,i)=>`<img src="${u}" style="width:100%;border-radius:10px;margin-top:10px"><button class="no" onclick="if(confirm('Remove this photo?')){photos.splice(${i},1);pics()}">Remove</button>`).join('')}
+$('cam').onchange=$('gal').onchange=e=>{const live=e.target.id=='cam';const f=e.target.files[0];e.target.value='';if(!f)return;if(photos.length>=4)return alert('Maximum 4 photos per test');
+const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const z=Math.max(14,c.width/34);x.fillStyle='#000a';x.fillRect(0,c.height-z*3.2,c.width,z*3.2);x.fillStyle='#fff';x.font=z+'px sans-serif';
+x.fillText(`${$('road').value||'Site'} · RD ${$('rd').value||'-'} · ${layer}`,10,c.height-z*1.8,c.width-20);x.fillText((live?'Live photo · ':'From gallery · added ')+new Date().toLocaleString('en-GB'),10,c.height-z*.5);
+photos.push(c.toDataURL('image/jpeg',.65));pics();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$('date').value=new Date().toLocaleDateString('en-CA');$('q').value=defQ('Subgrade');setLayer('Subgrade');hist();
+</script></body></html>
